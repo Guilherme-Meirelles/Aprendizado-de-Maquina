@@ -1,0 +1,1604 @@
+{
+ "variaveis": [
+  {
+   "id": "idade",
+   "nome": "Idade na matrícula",
+   "coluna": "Age at enrollment",
+   "desc": "Faixa etária do estudante no ingresso.",
+   "estados": [
+    {
+     "id": "ate_22",
+     "rot": "≤ 22 anos",
+     "int": "Ingressante em idade típica (mediana do dataset = 20)."
+    },
+    {
+     "id": "de_23_a_29",
+     "rot": "23–29 anos",
+     "int": "Ingresso tardio moderado."
+    },
+    {
+     "id": "a_partir_30",
+     "rot": "≥ 30 anos",
+     "int": "Estudante adulto, frequentemente trabalhador."
+    }
+   ],
+   "pais": [],
+   "metodo": "A priori escrita à mão = proporções observadas no dataset (≤22: 68,9%; 23–29: 15,1%; ≥30: 16,1%).",
+   "nlinhas": 1
+  },
+  {
+   "id": "genero",
+   "nome": "Gênero",
+   "coluna": "Gender",
+   "desc": "Gênero registrado no cadastro (binário no dataset).",
+   "estados": [
+    {
+     "id": "feminino",
+     "rot": "Feminino",
+     "int": "Gender = 0."
+    },
+    {
+     "id": "masculino",
+     "rot": "Masculino",
+     "int": "Gender = 1."
+    }
+   ],
+   "pais": [],
+   "metodo": "A priori = proporção observada: 35,2% masculino (Tabela 2 do artigo).",
+   "nlinhas": 1
+  },
+  {
+   "id": "escolaridade_pais",
+   "nome": "Escolaridade dos pais",
+   "coluna": "Mother's qualification / Father's qualification",
+   "desc": "Maior nível de escolaridade entre mãe e pai (proxy de capital cultural/nível socioeconômico).",
+   "estados": [
+    {
+     "id": "sem_secundario",
+     "rot": "Sem secundário completo",
+     "int": "Maior escolaridade dos pais abaixo do ensino secundário."
+    },
+    {
+     "id": "secundario",
+     "rot": "Secundário completo",
+     "int": "Maior escolaridade dos pais = ensino secundário."
+    },
+    {
+     "id": "superior",
+     "rot": "Ensino superior",
+     "int": "Pelo menos um dos pais com ensino superior."
+    }
+   ],
+   "pais": [],
+   "metodo": "A priori = proporções observadas após agrupar a maior escolaridade entre mãe e pai (sem secundário 32,6%; secundário 49,9%; superior 17,4%).",
+   "nlinhas": 1
+  },
+  {
+   "id": "deslocado",
+   "nome": "Estudante deslocado",
+   "coluna": "Displaced",
+   "desc": "Se o estudante mora fora da cidade de origem para estudar.",
+   "estados": [
+    {
+     "id": "sim",
+     "rot": "Sim",
+     "int": "Displaced = 1."
+    },
+    {
+     "id": "nao",
+     "rot": "Não",
+     "int": "Displaced = 0."
+    }
+   ],
+   "pais": [
+    "idade"
+   ],
+   "metodo": "Tabela escrita à mão; reproduz a marginal observada de 54,8% com gradiente por idade (jovens mais deslocados).",
+   "nlinhas": 3
+  },
+  {
+   "id": "area_curso",
+   "nome": "Área do curso",
+   "coluna": "Course",
+   "desc": "Área de conhecimento do curso (agrupamento dos 17 cursos do dataset).",
+   "estados": [
+    {
+     "id": "saude",
+     "rot": "Saúde",
+     "int": "Enfermagem, Enfermagem Veterinária, Higiene Oral."
+    },
+    {
+     "id": "tecnologia",
+     "rot": "Tecnologia",
+     "int": "Tecnologias de Biocombustíveis, Engenharia Informática."
+    },
+    {
+     "id": "agrarias",
+     "rot": "Agrárias",
+     "int": "Agronomia, Equinicultura."
+    },
+    {
+     "id": "gestao_social_educ",
+     "rot": "Gestão, Social e Educação",
+     "int": "Gestão (diurno/noturno), Serviço Social (diurno/noturno), Turismo, Publicidade e Marketing, Educação Básica."
+    },
+    {
+     "id": "artes_comunicacao",
+     "rot": "Artes e Comunicação",
+     "int": "Animação e Multimídia, Design de Comunicação, Jornalismo e Comunicação."
+    }
+   ],
+   "pais": [
+    "genero"
+   ],
+   "metodo": "Tabela escrita à mão; reproduz as proporções de áreas observadas, com segregação de gênero plausível.",
+   "nlinhas": 2
+  },
+  {
+   "id": "ordem_opcao",
+   "nome": "Ordem de opção de candidatura",
+   "coluna": "Application order",
+   "desc": "Se o curso foi a 1ª opção do candidato no concurso nacional de acesso (proxy de motivação/adequação).",
+   "estados": [
+    {
+     "id": "primeira",
+     "rot": "1ª opção",
+     "int": "Application order = 1."
+    },
+    {
+     "id": "outra",
+     "rot": "Outra opção",
+     "int": "Application order > 1."
+    }
+   ],
+   "pais": [],
+   "metodo": "A priori = proporção observada: 68,4% na 1ª opção.",
+   "nlinhas": 1
+  },
+  {
+   "id": "turno",
+   "nome": "Turno de frequência",
+   "coluna": "Daytime/evening attendance",
+   "desc": "Regime de frequência do curso.",
+   "estados": [
+    {
+     "id": "diurno",
+     "rot": "Diurno",
+     "int": "Daytime/evening attendance = 1."
+    },
+    {
+     "id": "noturno",
+     "rot": "Noturno",
+     "int": "Daytime/evening attendance = 0 (perfil de estudante-trabalhador)."
+    }
+   ],
+   "pais": [
+    "idade"
+   ],
+   "metodo": "Tabela escrita à mão; reproduz a marginal observada de 89,1% diurno, com mais noturno entre os mais velhos.",
+   "nlinhas": 3
+  },
+  {
+   "id": "bolsista",
+   "nome": "Bolsista",
+   "coluna": "Scholarship holder",
+   "desc": "Se o estudante recebe bolsa de estudo.",
+   "estados": [
+    {
+     "id": "sim",
+     "rot": "Sim",
+     "int": "Scholarship holder = 1."
+    },
+    {
+     "id": "nao",
+     "rot": "Não",
+     "int": "Scholarship holder = 0."
+    }
+   ],
+   "pais": [
+    "escolaridade_pais",
+    "deslocado"
+   ],
+   "metodo": "Tabela escrita à mão; reproduz a marginal observada de 24,8%, com mais bolsa para menor escolaridade dos pais e deslocados.",
+   "nlinhas": 6
+  },
+  {
+   "id": "devedor",
+   "nome": "Devedor",
+   "coluna": "Debtor",
+   "desc": "Se o estudante possui dívida com a instituição.",
+   "estados": [
+    {
+     "id": "sim",
+     "rot": "Sim",
+     "int": "Debtor = 1."
+    },
+    {
+     "id": "nao",
+     "rot": "Não",
+     "int": "Debtor = 0."
+    }
+   ],
+   "pais": [
+    "escolaridade_pais",
+    "bolsista"
+   ],
+   "metodo": "Tabela escrita à mão; reproduz a marginal observada de 11,4%.",
+   "nlinhas": 6
+  },
+  {
+   "id": "mensalidade_em_dia",
+   "nome": "Propinas (mensalidades) em dia",
+   "coluna": "Tuition fees up to date",
+   "desc": "Se o pagamento das propinas está em dia.",
+   "estados": [
+    {
+     "id": "sim",
+     "rot": "Sim",
+     "int": "Tuition fees up to date = 1."
+    },
+    {
+     "id": "nao",
+     "rot": "Não",
+     "int": "Tuition fees up to date = 0."
+    }
+   ],
+   "pais": [
+    "devedor",
+    "bolsista"
+   ],
+   "metodo": "Tabela escrita à mão; reproduz a marginal observada de 88,1% em dia.",
+   "nlinhas": 4
+  },
+  {
+   "id": "desempenho_1s",
+   "nome": "Desempenho no 1º semestre",
+   "coluna": "Curricular units 1st sem (approved) / (enrolled)",
+   "desc": "Taxa de aprovação = unidades aprovadas / unidades matriculadas no 1º semestre.",
+   "estados": [
+    {
+     "id": "baixo",
+     "rot": "Baixo",
+     "int": "Aprovado em menos de 50% das unidades (inclui 0 matrículas/aprovações)."
+    },
+    {
+     "id": "medio",
+     "rot": "Médio",
+     "int": "Aprovado em 50% a menos de 100% das unidades."
+    },
+    {
+     "id": "alto",
+     "rot": "Alto",
+     "int": "Aprovado em 100% das unidades matriculadas."
+    }
+   ],
+   "pais": [
+    "genero",
+    "area_curso",
+    "turno",
+    "bolsista",
+    "ordem_opcao"
+   ],
+   "metodo": "Logit ordinal elicitado (limiares + efeito aditivo de cada pai); 80 linhas completas materializadas.",
+   "nlinhas": 80
+  },
+  {
+   "id": "desempenho_2s",
+   "nome": "Desempenho no 2º semestre",
+   "coluna": "Curricular units 2nd sem (approved) / (enrolled)",
+   "desc": "Taxa de aprovação = unidades aprovadas / unidades matriculadas no 2º semestre.",
+   "estados": [
+    {
+     "id": "baixo",
+     "rot": "Baixo",
+     "int": "Aprovado em menos de 50% das unidades."
+    },
+    {
+     "id": "medio",
+     "rot": "Médio",
+     "int": "Aprovado em 50% a menos de 100% das unidades."
+    },
+    {
+     "id": "alto",
+     "rot": "Alto",
+     "int": "Aprovado em 100% das unidades matriculadas."
+    }
+   ],
+   "pais": [
+    "desempenho_1s",
+    "mensalidade_em_dia"
+   ],
+   "metodo": "Tabela escrita à mão (6 linhas): persistência do desempenho e penalidade por propinas atrasadas.",
+   "nlinhas": 6
+  },
+  {
+   "id": "situacao_final",
+   "nome": "Situação ao fim da duração normal do curso",
+   "coluna": "Target",
+   "desc": "Desfecho ao fim da duração normal do curso (3 anos; 4 em Enfermagem).",
+   "estados": [
+    {
+     "id": "evasao",
+     "rot": "Evasão",
+     "int": "Abandonou o curso (inclui troca de curso ou de instituição)."
+    },
+    {
+     "id": "matriculado",
+     "rot": "Matriculado",
+     "int": "Ainda não se formou no prazo, mas continua matriculado."
+    },
+    {
+     "id": "formado",
+     "rot": "Formado",
+     "int": "Concluiu o curso dentro da duração normal."
+    }
+   ],
+   "pais": [
+    "desempenho_2s",
+    "mensalidade_em_dia",
+    "bolsista",
+    "idade",
+    "area_curso",
+    "genero"
+   ],
+   "metodo": "Logit multinomial elicitado (referência = formado); 360 linhas completas materializadas.",
+   "nlinhas": 360
+  }
+ ],
+ "arestas": [
+  {
+   "p": "idade",
+   "f": "turno",
+   "j": "Estudantes mais velhos tendem a trabalhar e a escolher o regime noturno."
+  },
+  {
+   "p": "idade",
+   "f": "deslocado",
+   "j": "Ingressantes jovens mudam de cidade para estudar; adultos tendem a viver na cidade de origem (correlação idade–deslocado visível na Fig. 4 do artigo)."
+  },
+  {
+   "p": "genero",
+   "f": "area_curso",
+   "j": "Há segregação de gênero por área (ex.: Enfermagem majoritariamente feminina, Informática masculina)."
+  },
+  {
+   "p": "genero",
+   "f": "desempenho_1s",
+   "j": "Diferença de desempenho acadêmico por gênero observada no dataset (mulheres com maior taxa de conclusão)."
+  },
+  {
+   "p": "escolaridade_pais",
+   "f": "bolsista",
+   "j": "Bolsas são em grande parte por necessidade socioeconômica; escolaridade dos pais é proxy de renda."
+  },
+  {
+   "p": "deslocado",
+   "f": "bolsista",
+   "j": "Estudantes deslocados têm custos de moradia e maior elegibilidade a apoios."
+  },
+  {
+   "p": "escolaridade_pais",
+   "f": "devedor",
+   "j": "Menor capital socioeconômico aumenta a chance de inadimplência."
+  },
+  {
+   "p": "bolsista",
+   "f": "devedor",
+   "j": "A bolsa reduz a carga financeira e, portanto, a inadimplência."
+  },
+  {
+   "p": "devedor",
+   "f": "mensalidade_em_dia",
+   "j": "Quem tem dívida com a instituição tem maior chance de estar com as propinas atrasadas."
+  },
+  {
+   "p": "bolsista",
+   "f": "mensalidade_em_dia",
+   "j": "A bolsa cobre/alivia propinas, favorecendo o pagamento em dia."
+  },
+  {
+   "p": "area_curso",
+   "f": "desempenho_1s",
+   "j": "Cursos diferem em dificuldade/retenção (Fig. 3a do artigo: de 8% a 72% de concluintes)."
+  },
+  {
+   "p": "turno",
+   "f": "desempenho_1s",
+   "j": "Estudante-trabalhador do noturno dispõe de menos tempo de estudo."
+  },
+  {
+   "p": "bolsista",
+   "f": "desempenho_1s",
+   "j": "A bolsa pode exigir/estimular aproveitamento e reduz necessidade de trabalhar."
+  },
+  {
+   "p": "ordem_opcao",
+   "f": "desempenho_1s",
+   "j": "Estar no curso de 1ª opção indica maior motivação/adequação vocacional."
+  },
+  {
+   "p": "desempenho_1s",
+   "f": "desempenho_2s",
+   "j": "Forte persistência do desempenho entre semestres (correlação 0,90 entre unidades aprovadas — Tabela 9 do artigo)."
+  },
+  {
+   "p": "mensalidade_em_dia",
+   "f": "desempenho_2s",
+   "j": "Inadimplência costuma levar a restrição de acesso/avaliações e à desistência de unidades."
+  },
+  {
+   "p": "desempenho_2s",
+   "f": "situacao_final",
+   "j": "Desempenho acadêmico é o preditor mais forte do desfecho (importância por permutação no artigo)."
+  },
+  {
+   "p": "mensalidade_em_dia",
+   "f": "situacao_final",
+   "j": "Propinas atrasadas: 87% de evasão vs 25% (Fig. 3b do artigo). Pode ser sintoma, não só causa."
+  },
+  {
+   "p": "bolsista",
+   "f": "situacao_final",
+   "j": "Bolsistas: 12% de evasão vs 39% (Fig. 3b), efeito além do desempenho."
+  },
+  {
+   "p": "idade",
+   "f": "situacao_final",
+   "j": "Ingressantes mais velhos conciliam estudo e trabalho/família e evadem mais."
+  },
+  {
+   "p": "area_curso",
+   "f": "situacao_final",
+   "j": "Efeito do curso além do desempenho (Fig. 3a; 'Course' é preditor relevante nos 4 algoritmos do artigo)."
+  },
+  {
+   "p": "genero",
+   "f": "situacao_final",
+   "j": "Diferença de desfecho por gênero (Fig. 3b: 25% de evasão entre mulheres vs 45% entre homens), só em parte explicada por curso e desempenho."
+  }
+ ],
+ "calib": [
+  {
+   "desc": "Marginal: evasão",
+   "pub": 0.321,
+   "mod": 0.32852047824413394,
+   "dif": 0.007520478244133932
+  },
+  {
+   "desc": "Marginal: matriculado",
+   "pub": 0.179,
+   "mod": 0.1624373190809428,
+   "dif": -0.016562680919057188
+  },
+  {
+   "desc": "Marginal: formado",
+   "pub": 0.499,
+   "mod": 0.5090422026749232,
+   "dif": 0.010042202674923173
+  },
+  {
+   "desc": "Marginal: idade ≤ 22",
+   "pub": 0.689,
+   "mod": 0.689,
+   "dif": 0.0
+  },
+  {
+   "desc": "Marginal: idade ≥ 30",
+   "pub": 0.161,
+   "mod": 0.16,
+   "dif": -0.0010000000000000009
+  },
+  {
+   "desc": "Marginal: masculino",
+   "pub": 0.352,
+   "mod": 0.3519999999999999,
+   "dif": -5.551115123125783e-17
+  },
+  {
+   "desc": "Marginal: pais sem secundário",
+   "pub": 0.326,
+   "mod": 0.326,
+   "dif": 0.0
+  },
+  {
+   "desc": "Marginal: pais com superior",
+   "pub": 0.174,
+   "mod": 0.175,
+   "dif": 0.0010000000000000009
+  },
+  {
+   "desc": "Marginal: deslocado",
+   "pub": 0.548,
+   "mod": 0.5478400000000001,
+   "dif": -0.00015999999999993797
+  },
+  {
+   "desc": "Marginal: diurno",
+   "pub": 0.891,
+   "mod": 0.8904999999999998,
+   "dif": -0.000500000000000167
+  },
+  {
+   "desc": "Marginal: bolsista",
+   "pub": 0.248,
+   "mod": 0.23897847679999984,
+   "dif": -0.009021523200000159
+  },
+  {
+   "desc": "Marginal: devedor",
+   "pub": 0.114,
+   "mod": 0.11709035679999998,
+   "dif": 0.0030903567999999715
+  },
+  {
+   "desc": "Marginal: propinas em dia",
+   "pub": 0.881,
+   "mod": 0.8877553766208,
+   "dif": 0.006755376620799947
+  },
+  {
+   "desc": "Marginal: 1ª opção",
+   "pub": 0.684,
+   "mod": 0.6799999999999999,
+   "dif": -0.004000000000000115
+  },
+  {
+   "desc": "Marginal: desempenho 1º sem. baixo",
+   "pub": 0.232,
+   "mod": 0.23798016979293363,
+   "dif": 0.005980169792933615
+  },
+  {
+   "desc": "Marginal: desempenho 2º sem. baixo",
+   "pub": 0.274,
+   "mod": 0.2588375973053017,
+   "dif": -0.015162402694698318
+  },
+  {
+   "desc": "Evasão | feminino",
+   "pub": 0.251,
+   "mod": 0.2692544423735519,
+   "dif": 0.018254442373551893
+  },
+  {
+   "desc": "Evasão | masculino",
+   "pub": 0.451,
+   "mod": 0.4376238624604233,
+   "dif": -0.013376137539576727
+  },
+  {
+   "desc": "Evasão | deslocado = não",
+   "pub": 0.376,
+   "mod": 0.3694233317641969,
+   "dif": -0.006576668235803107
+  },
+  {
+   "desc": "Evasão | deslocado = sim",
+   "pub": 0.276,
+   "mod": 0.29476128897786164,
+   "dif": 0.018761288977861612
+  },
+  {
+   "desc": "Evasão | propinas em dia = não",
+   "pub": 0.866,
+   "mod": 0.8649475871598931,
+   "dif": -0.001052412840106931
+  },
+  {
+   "desc": "Evasão | propinas em dia = sim",
+   "pub": 0.247,
+   "mod": 0.2606965479179263,
+   "dif": 0.013696547917926294
+  },
+  {
+   "desc": "Evasão | bolsista = não",
+   "pub": 0.387,
+   "mod": 0.38553673124836385,
+   "dif": -0.0014632687516361598
+  },
+  {
+   "desc": "Evasão | bolsista = sim",
+   "pub": 0.122,
+   "mod": 0.14695351753096925,
+   "dif": 0.02495351753096925
+  },
+  {
+   "desc": "Evasão | noturno",
+   "pub": 0.429,
+   "mod": 0.4623580453053948,
+   "dif": 0.03335804530539482
+  },
+  {
+   "desc": "Evasão | diurno",
+   "pub": 0.308,
+   "mod": 0.3120631917834833,
+   "dif": 0.0040631917834833
+  },
+  {
+   "desc": "Evasão | devedor",
+   "pub": 0.62,
+   "mod": 0.6240039442732662,
+   "dif": 0.0040039442732662245
+  },
+  {
+   "desc": "Evasão | idade ≤ 22",
+   "pub": 0.227,
+   "mod": 0.24828465143224154,
+   "dif": 0.021284651432241536
+  },
+  {
+   "desc": "Evasão | idade 23–29",
+   "pub": 0.515,
+   "mod": 0.506358075764511,
+   "dif": -0.00864192423548904
+  },
+  {
+   "desc": "Evasão | idade ≥ 30",
+   "pub": 0.541,
+   "mod": 0.5062017747929762,
+   "dif": -0.0347982252070238
+  },
+  {
+   "desc": "Evasão | Saúde",
+   "pub": 0.203,
+   "mod": 0.24534069464139327,
+   "dif": 0.042340694641393256
+  },
+  {
+   "desc": "Evasão | Tecnologia",
+   "pub": 0.549,
+   "mod": 0.5552003419727473,
+   "dif": 0.006200341972747214
+  },
+  {
+   "desc": "Evasão | Agrárias",
+   "pub": 0.467,
+   "mod": 0.4363756011291862,
+   "dif": -0.030624398870813807
+  },
+  {
+   "desc": "Evasão | Gestão/Social/Educação",
+   "pub": 0.353,
+   "mod": 0.3477114215355783,
+   "dif": -0.005288578464421656
+  },
+  {
+   "desc": "Evasão | Artes e Comunicação",
+   "pub": 0.303,
+   "mod": 0.3037523013729294,
+   "dif": 0.0007523013729294203
+  },
+  {
+   "desc": "Evasão | desempenho 2º sem. baixo",
+   "pub": 0.785,
+   "mod": 0.7458043852624987,
+   "dif": -0.03919561473750133
+  },
+  {
+   "desc": "Evasão | desempenho 2º sem. alto",
+   "pub": 0.059,
+   "mod": 0.10780373150249321,
+   "dif": 0.04880373150249322
+  },
+  {
+   "desc": "Formado | propinas em dia = não",
+   "pub": 0.055,
+   "mod": 0.0743111906411552,
+   "dif": 0.019311190641155197
+  },
+  {
+   "desc": "Formado | bolsista = sim",
+   "pub": 0.76,
+   "mod": 0.7244648211054208,
+   "dif": -0.035535178894579245
+  },
+  {
+   "desc": "Formado | desempenho 2º sem. alto",
+   "pub": 0.863,
+   "mod": 0.8078604532611879,
+   "dif": -0.05513954673881205
+  }
+ ],
+ "cenarios": [
+  {
+   "id": "C1",
+   "titulo": "Risco no ingresso: dois perfis de matrícula",
+   "modalidade": "preditiva",
+   "pergunta": "Apenas com o que se sabe na matrícula (perfil pessoal, curso e bolsa), como a probabilidade dos três desfechos muda entre um perfil de menor risco e um de maior risco, em relação à população geral?",
+   "relevancia": "Permite à tutoria identificar, antes de qualquer nota, quem merece acompanhamento mais próximo desde o início.",
+   "interpretacao": "A informação disponível na matrícula já separa bem os perfis: a probabilidade de evasão fica bem abaixo da média no perfil de menor risco e muito acima no de maior risco. Isso é associação estatística entre características e desfecho, não prova de que cada característica cause a evasão.",
+   "consultas": [
+    "situacao_final"
+   ],
+   "configs": [
+    {
+     "id": "base",
+     "rotulo": "População geral (sem evidência)",
+     "evidencias": {},
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.3285204782441315,
+       "matriculado": 0.16243731908094455,
+       "formado": 0.5090422026749241
+      }
+     }
+    },
+    {
+     "id": "menor",
+     "rotulo": "Menor risco: ≤22 anos, feminino, Saúde, diurno, bolsista, 1ª opção",
+     "evidencias": {
+      "idade": "ate_22",
+      "genero": "feminino",
+      "area_curso": "saude",
+      "turno": "diurno",
+      "bolsista": "sim",
+      "ordem_opcao": "primeira"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.04051476611902816,
+       "matriculado": 0.10562618416256139,
+       "formado": 0.8538590497184104
+      }
+     }
+    },
+    {
+     "id": "maior",
+     "rotulo": "Maior risco: ≥30 anos, masculino, Tecnologia, noturno, sem bolsa, outra opção",
+     "evidencias": {
+      "idade": "a_partir_30",
+      "genero": "masculino",
+      "area_curso": "tecnologia",
+      "turno": "noturno",
+      "bolsista": "nao",
+      "ordem_opcao": "outra"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.8794079048353284,
+       "matriculado": 0.09623629524821141,
+       "formado": 0.02435579991646026
+      }
+     }
+    }
+   ],
+   "avaliacoes": [
+    {
+     "descricao": "P('menor', 'situacao_final', 'evasao') < P('base', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.04051476611902816,
+      0.3285204782441315
+     ]
+    },
+    {
+     "descricao": "P('base', 'situacao_final', 'evasao') < P('maior', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.3285204782441315,
+      0.8794079048353284
+     ]
+    },
+    {
+     "descricao": "P('maior', 'situacao_final', 'formado') < P('menor', 'situacao_final', 'formado')",
+     "ok": true,
+     "valor": [
+      0.02435579991646026,
+      0.8538590497184104
+     ]
+    },
+    {
+     "descricao": "base: P(situacao_final=evasao) ∈ [0.28, 0.37]",
+     "ok": true,
+     "valor": 0.3285204782441315
+    },
+    {
+     "descricao": "menor: P(situacao_final=evasao) ∈ [0.02, 0.15]",
+     "ok": true,
+     "valor": 0.04051476611902816
+    },
+    {
+     "descricao": "maior: P(situacao_final=evasao) ∈ [0.65, 0.95]",
+     "ok": true,
+     "valor": 0.8794079048353284
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "titulo": "Atualização da crença ao longo do 1º ano",
+   "modalidade": "preditiva",
+   "pergunta": "Para um estudante de ≤22 anos, diurno, de Gestão/Social/Educação e sem bolsa, como a probabilidade de evasão evolui conforme chegam novas evidências: desempenho baixo no 1º semestre, propinas atrasadas e desempenho baixo no 2º semestre?",
+   "relevancia": "Mostra o valor de monitorar sinais acadêmicos e financeiros ao longo do tempo e quando o risco se torna crítico.",
+   "interpretacao": "Cada evidência adversa empurra a probabilidade de evasão para cima, e a combinação de desempenho baixo com propinas atrasadas leva o modelo a uma probabilidade próxima de certeza. O ganho informativo do 2º semestre é pequeno quando o 1º semestre e as propinas já são conhecidos, porque essas variáveis já explicam boa parte do desempenho seguinte.",
+   "consultas": [
+    "situacao_final"
+   ],
+   "configs": [
+    {
+     "id": "e0",
+     "rotulo": "Só o perfil de ingresso",
+     "evidencias": {
+      "idade": "ate_22",
+      "turno": "diurno",
+      "area_curso": "gestao_social_educ",
+      "bolsista": "nao"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.31424658309556996,
+       "matriculado": 0.2080439767653804,
+       "formado": 0.47770944013904976
+      }
+     }
+    },
+    {
+     "id": "e1",
+     "rotulo": "+ desempenho 1º sem. baixo",
+     "evidencias": {
+      "idade": "ate_22",
+      "turno": "diurno",
+      "area_curso": "gestao_social_educ",
+      "bolsista": "nao",
+      "desempenho_1s": "baixo"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.5585364597974678,
+       "matriculado": 0.21714355272607894,
+       "formado": 0.2243199874764532
+      }
+     }
+    },
+    {
+     "id": "e2",
+     "rotulo": "+ propinas atrasadas",
+     "evidencias": {
+      "idade": "ate_22",
+      "turno": "diurno",
+      "area_curso": "gestao_social_educ",
+      "bolsista": "nao",
+      "desempenho_1s": "baixo",
+      "mensalidade_em_dia": "nao"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.9501885128539742,
+       "matriculado": 0.03434428230579397,
+       "formado": 0.015467204840231875
+      }
+     }
+    },
+    {
+     "id": "e3",
+     "rotulo": "+ desempenho 2º sem. baixo",
+     "evidencias": {
+      "idade": "ate_22",
+      "turno": "diurno",
+      "area_curso": "gestao_social_educ",
+      "bolsista": "nao",
+      "desempenho_1s": "baixo",
+      "mensalidade_em_dia": "nao",
+      "desempenho_2s": "baixo"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.9713081922379466,
+       "matriculado": 0.022810862314724328,
+       "formado": 0.005880945447329004
+      }
+     }
+    }
+   ],
+   "avaliacoes": [
+    {
+     "descricao": "P('e0', 'situacao_final', 'evasao') < P('e1', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.31424658309556996,
+      0.5585364597974678
+     ]
+    },
+    {
+     "descricao": "P('e1', 'situacao_final', 'evasao') < P('e2', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.5585364597974678,
+      0.9501885128539742
+     ]
+    },
+    {
+     "descricao": "P('e2', 'situacao_final', 'evasao') < P('e3', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.9501885128539742,
+      0.9713081922379466
+     ]
+    },
+    {
+     "descricao": "e3: P(situacao_final=evasao) ∈ [0.9, 1.0]",
+     "ok": true,
+     "valor": 0.9713081922379466
+    },
+    {
+     "descricao": "e0: P(situacao_final=evasao) ∈ [0.2, 0.4]",
+     "ok": true,
+     "valor": 0.31424658309556996
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "titulo": "Diagnóstico: o que caracteriza quem evade?",
+   "modalidade": "diagnóstico",
+   "pergunta": "Sabendo que um estudante evadiu (ou que se formou), como mudam as probabilidades de suas condições financeiras e acadêmicas em relação à população geral?",
+   "relevancia": "Ajuda a identificar quais condições são mais fortemente associadas à evasão e, portanto, quais sinais priorizar nas ações de acompanhamento.",
+   "interpretacao": "Entre os que evadem, propinas atrasadas, desempenho baixo no 2º semestre e ausência de bolsa aparecem bem mais do que na população geral. É um raciocínio de diagnóstico (do efeito para as condições associadas): descreve o perfil provável de quem evadiu, sem dizer que remover essas condições evitaria a evasão.",
+   "consultas": [
+    "mensalidade_em_dia",
+    "bolsista",
+    "desempenho_2s",
+    "idade",
+    "turno",
+    "area_curso"
+   ],
+   "configs": [
+    {
+     "id": "base",
+     "rotulo": "População geral",
+     "evidencias": {},
+     "intervencoes": {},
+     "resultados": {
+      "mensalidade_em_dia": {
+       "sim": 0.8877553766208,
+       "nao": 0.1122446233792
+      },
+      "bolsista": {
+       "sim": 0.2389784768,
+       "nao": 0.7610215232
+      },
+      "desempenho_2s": {
+       "baixo": 0.25883759730530176,
+       "medio": 0.35813788181223905,
+       "alto": 0.38302452088245925
+      },
+      "idade": {
+       "ate_22": 0.689,
+       "de_23_a_29": 0.151,
+       "a_partir_30": 0.16
+      },
+      "turno": {
+       "diurno": 0.8905,
+       "noturno": 0.10950000000000001
+      },
+      "area_curso": {
+       "saude": 0.2648,
+       "tecnologia": 0.04112,
+       "agrarias": 0.08056,
+       "gestao_social_educ": 0.43704,
+       "artes_comunicacao": 0.17648
+      }
+     }
+    },
+    {
+     "id": "evadiu",
+     "rotulo": "Evidência: evasão",
+     "evidencias": {
+      "situacao_final": "evasao"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "mensalidade_em_dia": {
+       "sim": 0.7044759076133964,
+       "nao": 0.29552409238660365
+      },
+      "bolsista": {
+       "sim": 0.10689966107335219,
+       "nao": 0.8931003389266479
+      },
+      "desempenho_2s": {
+       "baixo": 0.5876109038099248,
+       "medio": 0.2866999068014039,
+       "alto": 0.1256891893886714
+      },
+      "idade": {
+       "ate_22": 0.5207228655916221,
+       "de_23_a_29": 0.2327406493777893,
+       "a_partir_30": 0.24653648503058873
+      },
+      "turno": {
+       "diurno": 0.8458902585569791,
+       "noturno": 0.1541097414430209
+      },
+      "area_curso": {
+       "saude": 0.1977539308607814,
+       "tecnologia": 0.06949289184022782,
+       "agrarias": 0.10700830162813535,
+       "gestao_social_educ": 0.46257024974553224,
+       "artes_comunicacao": 0.16317462592532317
+      }
+     }
+    },
+    {
+     "id": "formou",
+     "rotulo": "Evidência: formado",
+     "evidencias": {
+      "situacao_final": "formado"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "mensalidade_em_dia": {
+       "sim": 0.9836142630953861,
+       "nao": 0.016385736904613975
+      },
+      "bolsista": {
+       "sim": 0.3401122707177974,
+       "nao": 0.6598877292822026
+      },
+      "desempenho_2s": {
+       "baixo": 0.06004158916058964,
+       "medio": 0.3320906124049126,
+       "alto": 0.6078677984344978
+      },
+      "idade": {
+       "ate_22": 0.7643181203348702,
+       "de_23_a_29": 0.11612925598728742,
+       "a_partir_30": 0.11955262367784239
+      },
+      "turno": {
+       "diurno": 0.9125464684005171,
+       "noturno": 0.08745353159948288
+      },
+      "area_curso": {
+       "saude": 0.3102951724310623,
+       "tecnologia": 0.011234038600740487,
+       "agrarias": 0.06581199636807855,
+       "gestao_social_educ": 0.4175887376856514,
+       "artes_comunicacao": 0.19507005491446733
+      }
+     }
+    }
+   ],
+   "avaliacoes": [
+    {
+     "descricao": "P('base', 'mensalidade_em_dia', 'nao') < P('evadiu', 'mensalidade_em_dia', 'nao')",
+     "ok": true,
+     "valor": [
+      0.1122446233792,
+      0.29552409238660365
+     ]
+    },
+    {
+     "descricao": "P('evadiu', 'bolsista', 'sim') < P('base', 'bolsista', 'sim')",
+     "ok": true,
+     "valor": [
+      0.10689966107335219,
+      0.2389784768
+     ]
+    },
+    {
+     "descricao": "P('base', 'desempenho_2s', 'baixo') < P('evadiu', 'desempenho_2s', 'baixo')",
+     "ok": true,
+     "valor": [
+      0.25883759730530176,
+      0.5876109038099248
+     ]
+    },
+    {
+     "descricao": "P('evadiu', 'mensalidade_em_dia', 'nao') > P('formou', 'mensalidade_em_dia', 'nao')",
+     "ok": true,
+     "valor": [
+      0.29552409238660365,
+      0.016385736904613975
+     ]
+    },
+    {
+     "descricao": "evadiu: P(mensalidade_em_dia=nao) ∈ [0.25, 0.4]",
+     "ok": true,
+     "valor": 0.29552409238660365
+    },
+    {
+     "descricao": "evadiu: P(desempenho_2s=baixo) ∈ [0.5, 0.7]",
+     "ok": true,
+     "valor": 0.5876109038099248
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "titulo": "Prescritivo: comparar ações de apoio (com intervenção do(·))",
+   "modalidade": "prescritiva",
+   "pergunta": "Para um ingressante noturno, ≥30 anos e de Gestão/Social/Educação, qual ação reduz mais a probabilidade de evasão e maximiza a utilidade esperada: nada, conceder bolsa, regularizar as propinas (plano de pagamento) ou ambas?",
+   "relevancia": "Compara alternativas de decisão com critério explícito (utilidade esperada: formado = 1, matriculado = 0,5, evasão = 0), e contrasta P(·|do(X)) com P(·|X) para evidenciar a diferença entre intervir e apenas observar.",
+   "interpretacao": "No modelo, as duas ações reduzem a evasão e a combinação reduz mais; a ação de maior utilidade esperada é a recomendada sob o critério definido. Nesta estrutura, P(·|do(bolsista=sim)) e P(·|bolsista=sim) ficam muito próximas, porque os caminhos de confusão (escolaridade dos pais, deslocamento) são fracos; isso é uma propriedade do modelo, e um fator não modelado (renda, motivação) poderia fazer o efeito real diferir. Como o dataset é observacional, a redução real pode ser menor (p.ex., propinas atrasadas podem ser sintoma de uma decisão de abandonar já tomada) e o custo das ações não foi modelado.",
+   "consultas": [
+    "situacao_final"
+   ],
+   "configs": [
+    {
+     "id": "nada",
+     "rotulo": "Sem intervenção (perfil observado)",
+     "evidencias": {
+      "idade": "a_partir_30",
+      "turno": "noturno",
+      "area_curso": "gestao_social_educ"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.5545079916023986,
+       "matriculado": 0.11322123868590044,
+       "formado": 0.33227076971170105
+      }
+     },
+     "utilidade_esperada": 0.38888138905465125
+    },
+    {
+     "id": "bolsa",
+     "rotulo": "do(bolsista = sim)",
+     "evidencias": {
+      "idade": "a_partir_30",
+      "turno": "noturno",
+      "area_curso": "gestao_social_educ"
+     },
+     "intervencoes": {
+      "bolsista": "sim"
+     },
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.3065603135349805,
+       "matriculado": 0.11345941719525482,
+       "formado": 0.5799802692697646
+      }
+     },
+     "utilidade_esperada": 0.636709977867392
+    },
+    {
+     "id": "plano",
+     "rotulo": "do(propinas em dia = sim)",
+     "evidencias": {
+      "idade": "a_partir_30",
+      "turno": "noturno",
+      "area_curso": "gestao_social_educ"
+     },
+     "intervencoes": {
+      "mensalidade_em_dia": "sim"
+     },
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.5057681294785201,
+       "matriculado": 0.12627546510145207,
+       "formado": 0.3679564054200278
+      }
+     },
+     "utilidade_esperada": 0.4310941379707538
+    },
+    {
+     "id": "ambas",
+     "rotulo": "do(bolsista = sim) e do(propinas em dia = sim)",
+     "evidencias": {
+      "idade": "a_partir_30",
+      "turno": "noturno",
+      "area_curso": "gestao_social_educ"
+     },
+     "intervencoes": {
+      "bolsista": "sim",
+      "mensalidade_em_dia": "sim"
+     },
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.28262176062166067,
+       "matriculado": 0.1168057860158814,
+       "formado": 0.600572453362458
+      }
+     },
+     "utilidade_esperada": 0.6589753463703987
+    },
+    {
+     "id": "obs_bolsa",
+     "rotulo": "Apenas observar bolsista = sim (condicionamento, sem intervir)",
+     "evidencias": {
+      "idade": "a_partir_30",
+      "turno": "noturno",
+      "area_curso": "gestao_social_educ",
+      "bolsista": "sim"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.30699295745140065,
+       "matriculado": 0.11339893792912771,
+       "formado": 0.5796081046194717
+      }
+     },
+     "utilidade_esperada": 0.6363075735840356
+    }
+   ],
+   "avaliacoes": [
+    {
+     "descricao": "P('bolsa', 'situacao_final', 'evasao') < P('nada', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.3065603135349805,
+      0.5545079916023986
+     ]
+    },
+    {
+     "descricao": "P('plano', 'situacao_final', 'evasao') < P('nada', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.5057681294785201,
+      0.5545079916023986
+     ]
+    },
+    {
+     "descricao": "P('ambas', 'situacao_final', 'evasao') < P('bolsa', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.28262176062166067,
+      0.3065603135349805
+     ]
+    },
+    {
+     "descricao": "P('ambas', 'situacao_final', 'evasao') < P('plano', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.28262176062166067,
+      0.5057681294785201
+     ]
+    },
+    {
+     "descricao": "nada: P(situacao_final=evasao) ∈ [0.4, 0.65]",
+     "ok": true,
+     "valor": 0.5545079916023986
+    },
+    {
+     "descricao": "ambas: P(situacao_final=evasao) ∈ [0.15, 0.35]",
+     "ok": true,
+     "valor": 0.28262176062166067
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "titulo": "Descritivo: o 1º semestre ainda importa quando o 2º já é conhecido?",
+   "modalidade": "descritiva",
+   "pergunta": "O desempenho no 1º semestre altera a probabilidade de evasão? E continua alterando depois que se conhecem o desempenho no 2º semestre, as propinas e as demais condições que são pais diretos da situação final?",
+   "relevancia": "Ilustra independência condicional (separação-d): uma variável pode ser fortemente associada ao desfecho e, ainda assim, tornar-se irrelevante quando se conhece o que 'está entre' ela e o desfecho. Evita atribuir ao 1º semestre um efeito direto.",
+   "interpretacao": "Isoladamente, o 1º semestre é muito informativo (a evasão é bem mais provável com desempenho baixo). Porém, quando todos os pais diretos da situação final estão fixados, o 1º semestre não altera mais nada: as duas probabilidades coincidem. Na estrutura do modelo, o 1º semestre atua apenas por meio do 2º. Essa é uma propriedade da estrutura assumida (independência condicional), que se aplica ao modelo e não precisa valer exatamente na realidade.",
+   "consultas": [
+    "situacao_final"
+   ],
+   "configs": [
+    {
+     "id": "d1_baixo",
+     "rotulo": "1º sem. baixo (sem outras evidências)",
+     "evidencias": {
+      "desempenho_1s": "baixo"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.5986396055199493,
+       "matriculado": 0.17762348555704868,
+       "formado": 0.22373690892300205
+      }
+     }
+    },
+    {
+     "id": "d1_alto",
+     "rotulo": "1º sem. alto (sem outras evidências)",
+     "evidencias": {
+      "desempenho_1s": "alto"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.18875422216076257,
+       "matriculado": 0.12366311802853194,
+       "formado": 0.6875826598107055
+      }
+     }
+    },
+    {
+     "id": "blindado_baixo",
+     "rotulo": "1º sem. baixo + todos os pais da situação final fixados",
+     "evidencias": {
+      "desempenho_1s": "baixo",
+      "desempenho_2s": "medio",
+      "mensalidade_em_dia": "sim",
+      "bolsista": "nao",
+      "idade": "ate_22",
+      "area_curso": "gestao_social_educ",
+      "genero": "feminino"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.0942,
+       "matriculado": 0.3635,
+       "formado": 0.5423
+      }
+     }
+    },
+    {
+     "id": "blindado_alto",
+     "rotulo": "1º sem. alto + todos os pais da situação final fixados",
+     "evidencias": {
+      "desempenho_1s": "alto",
+      "desempenho_2s": "medio",
+      "mensalidade_em_dia": "sim",
+      "bolsista": "nao",
+      "idade": "ate_22",
+      "area_curso": "gestao_social_educ",
+      "genero": "feminino"
+     },
+     "intervencoes": {},
+     "resultados": {
+      "situacao_final": {
+       "evasao": 0.0942,
+       "matriculado": 0.3635,
+       "formado": 0.5423
+      }
+     }
+    }
+   ],
+   "avaliacoes": [
+    {
+     "descricao": "P('d1_alto', 'situacao_final', 'evasao') < P('d1_baixo', 'situacao_final', 'evasao')",
+     "ok": true,
+     "valor": [
+      0.18875422216076257,
+      0.5986396055199493
+     ]
+    },
+    {
+     "descricao": "P('blindado_baixo', 'situacao_final', 'evasao') = P('blindado_alto', 'situacao_final', 'evasao') (tol 1e-09)",
+     "ok": true,
+     "valor": [
+      0.0942,
+      0.0942
+     ]
+    },
+    {
+     "descricao": "P('blindado_baixo', 'situacao_final', 'formado') = P('blindado_alto', 'situacao_final', 'formado') (tol 1e-09)",
+     "ok": true,
+     "valor": [
+      0.5423,
+      0.5423
+     ]
+    },
+    {
+     "descricao": "d1_baixo: P(situacao_final=evasao) ∈ [0.55, 0.75]",
+     "ok": true,
+     "valor": 0.5986396055199493
+    }
+   ]
+  }
+ ],
+ "cpt_exemplos": {
+  "mensalidade_em_dia": {
+   "sim | sim": [
+    0.6,
+    0.4
+   ],
+   "sim | nao": [
+    0.38,
+    0.62
+   ],
+   "nao | sim": [
+    0.985,
+    0.015
+   ],
+   "nao | nao": [
+    0.94,
+    0.06
+   ]
+  }
+ },
+ "params": {
+  "d1": {
+   "limiares": [
+    -1.3,
+    0.35
+   ],
+   "efeitos": {
+    "area_curso": {
+     "saude": 0.3,
+     "tecnologia": -1.0,
+     "agrarias": -0.4,
+     "gestao_social_educ": 0.0,
+     "artes_comunicacao": 0.2
+    },
+    "turno": {
+     "diurno": 0.0,
+     "noturno": -0.4
+    },
+    "bolsista": {
+     "sim": 0.7,
+     "nao": 0.0
+    },
+    "ordem_opcao": {
+     "primeira": 0.0,
+     "outra": -0.3
+    },
+    "genero": {
+     "feminino": 0.0,
+     "masculino": -0.4
+    }
+   }
+  },
+  "sit": {
+   "intercepto": [
+    -1.75,
+    -0.4
+   ],
+   "efeitos": {
+    "desempenho_2s": {
+     "baixo": [
+      2.9,
+      0.8
+     ],
+     "medio": [
+      0.0,
+      0.0
+     ],
+     "alto": [
+      -1.5,
+      -1.7
+     ]
+    },
+    "mensalidade_em_dia": {
+     "sim": [
+      0.0,
+      0.0
+     ],
+     "nao": [
+      3.6,
+      0.9
+     ]
+    },
+    "bolsista": {
+     "sim": [
+      -1.7,
+      -0.9
+     ],
+     "nao": [
+      0.0,
+      0.0
+     ]
+    },
+    "idade": {
+     "ate_22": [
+      0.0,
+      0.0
+     ],
+     "de_23_a_29": [
+      2.15,
+      0.1
+     ],
+     "a_partir_30": [
+      2.1,
+      0.2
+     ]
+    },
+    "area_curso": {
+     "saude": [
+      -0.8,
+      -0.3
+     ],
+     "tecnologia": [
+      1.85,
+      2.0
+     ],
+     "agrarias": [
+      0.4,
+      0.0
+     ],
+     "gestao_social_educ": [
+      0.0,
+      0.0
+     ],
+     "artes_comunicacao": [
+      -0.4,
+      -0.4
+     ]
+    },
+    "genero": {
+     "feminino": [
+      0.0,
+      0.0
+     ],
+     "masculino": [
+      1.15,
+      0.25
+     ]
+    }
+   }
+  }
+ },
+ "sf_amostra": [
+  {
+   "pais": {
+    "desempenho_2s": "medio",
+    "mensalidade_em_dia": "sim",
+    "bolsista": "nao",
+    "idade": "ate_22",
+    "area_curso": "gestao_social_educ",
+    "genero": "feminino"
+   },
+   "p": [
+    0.0942,
+    0.3635,
+    0.5423
+   ]
+  },
+  {
+   "pais": {
+    "desempenho_2s": "baixo",
+    "mensalidade_em_dia": "sim",
+    "bolsista": "nao",
+    "idade": "ate_22",
+    "area_curso": "gestao_social_educ",
+    "genero": "feminino"
+   },
+   "p": [
+    0.559,
+    0.264,
+    0.177
+   ]
+  },
+  {
+   "pais": {
+    "desempenho_2s": "alto",
+    "mensalidade_em_dia": "sim",
+    "bolsista": "sim",
+    "idade": "ate_22",
+    "area_curso": "saude",
+    "genero": "feminino"
+   },
+   "p": [
+    0.0031,
+    0.0355,
+    0.9614
+   ]
+  },
+  {
+   "pais": {
+    "desempenho_2s": "baixo",
+    "mensalidade_em_dia": "nao",
+    "bolsista": "nao",
+    "idade": "a_partir_30",
+    "area_curso": "tecnologia",
+    "genero": "masculino"
+   },
+   "p": [
+    0.9977,
+    0.0022,
+    0.0001
+   ]
+  },
+  {
+   "pais": {
+    "desempenho_2s": "medio",
+    "mensalidade_em_dia": "nao",
+    "bolsista": "nao",
+    "idade": "ate_22",
+    "area_curso": "gestao_social_educ",
+    "genero": "feminino"
+   },
+   "p": [
+    0.706,
+    0.183,
+    0.111
+   ]
+  }
+ ]
+}

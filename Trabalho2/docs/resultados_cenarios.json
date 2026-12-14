@@ -1,0 +1,615 @@
+{
+  "C1": {
+    "resultados": {
+      "base": {
+        "rotulo": "População geral (sem evidência)",
+        "evidencias": {},
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.3285204782441315,
+            "matriculado": 0.16243731908094455,
+            "formado": 0.5090422026749241
+          }
+        }
+      },
+      "menor": {
+        "rotulo": "Menor risco: ≤22 anos, feminino, Saúde, diurno, bolsista, 1ª opção",
+        "evidencias": {
+          "idade": "ate_22",
+          "genero": "feminino",
+          "area_curso": "saude",
+          "turno": "diurno",
+          "bolsista": "sim",
+          "ordem_opcao": "primeira"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.04051476611902816,
+            "matriculado": 0.10562618416256139,
+            "formado": 0.8538590497184104
+          }
+        }
+      },
+      "maior": {
+        "rotulo": "Maior risco: ≥30 anos, masculino, Tecnologia, noturno, sem bolsa, outra opção",
+        "evidencias": {
+          "idade": "a_partir_30",
+          "genero": "masculino",
+          "area_curso": "tecnologia",
+          "turno": "noturno",
+          "bolsista": "nao",
+          "ordem_opcao": "outra"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.8794079048353284,
+            "matriculado": 0.09623629524821141,
+            "formado": 0.02435579991646026
+          }
+        }
+      }
+    },
+    "avaliacoes": [
+      {
+        "descricao": "P('menor', 'situacao_final', 'evasao') < P('base', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.04051476611902816,
+          0.3285204782441315
+        ]
+      },
+      {
+        "descricao": "P('base', 'situacao_final', 'evasao') < P('maior', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.3285204782441315,
+          0.8794079048353284
+        ]
+      },
+      {
+        "descricao": "P('maior', 'situacao_final', 'formado') < P('menor', 'situacao_final', 'formado')",
+        "ok": true,
+        "valor": [
+          0.02435579991646026,
+          0.8538590497184104
+        ]
+      },
+      {
+        "descricao": "base: P(situacao_final=evasao) ∈ [0.28, 0.37]",
+        "ok": true,
+        "valor": 0.3285204782441315
+      },
+      {
+        "descricao": "menor: P(situacao_final=evasao) ∈ [0.02, 0.15]",
+        "ok": true,
+        "valor": 0.04051476611902816
+      },
+      {
+        "descricao": "maior: P(situacao_final=evasao) ∈ [0.65, 0.95]",
+        "ok": true,
+        "valor": 0.8794079048353284
+      }
+    ]
+  },
+  "C2": {
+    "resultados": {
+      "e0": {
+        "rotulo": "Só o perfil de ingresso",
+        "evidencias": {
+          "idade": "ate_22",
+          "turno": "diurno",
+          "area_curso": "gestao_social_educ",
+          "bolsista": "nao"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.31424658309556996,
+            "matriculado": 0.2080439767653804,
+            "formado": 0.47770944013904976
+          }
+        }
+      },
+      "e1": {
+        "rotulo": "+ desempenho 1º sem. baixo",
+        "evidencias": {
+          "idade": "ate_22",
+          "turno": "diurno",
+          "area_curso": "gestao_social_educ",
+          "bolsista": "nao",
+          "desempenho_1s": "baixo"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.5585364597974678,
+            "matriculado": 0.21714355272607894,
+            "formado": 0.2243199874764532
+          }
+        }
+      },
+      "e2": {
+        "rotulo": "+ propinas atrasadas",
+        "evidencias": {
+          "idade": "ate_22",
+          "turno": "diurno",
+          "area_curso": "gestao_social_educ",
+          "bolsista": "nao",
+          "desempenho_1s": "baixo",
+          "mensalidade_em_dia": "nao"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.9501885128539742,
+            "matriculado": 0.03434428230579397,
+            "formado": 0.015467204840231875
+          }
+        }
+      },
+      "e3": {
+        "rotulo": "+ desempenho 2º sem. baixo",
+        "evidencias": {
+          "idade": "ate_22",
+          "turno": "diurno",
+          "area_curso": "gestao_social_educ",
+          "bolsista": "nao",
+          "desempenho_1s": "baixo",
+          "mensalidade_em_dia": "nao",
+          "desempenho_2s": "baixo"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.9713081922379466,
+            "matriculado": 0.022810862314724328,
+            "formado": 0.005880945447329004
+          }
+        }
+      }
+    },
+    "avaliacoes": [
+      {
+        "descricao": "P('e0', 'situacao_final', 'evasao') < P('e1', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.31424658309556996,
+          0.5585364597974678
+        ]
+      },
+      {
+        "descricao": "P('e1', 'situacao_final', 'evasao') < P('e2', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.5585364597974678,
+          0.9501885128539742
+        ]
+      },
+      {
+        "descricao": "P('e2', 'situacao_final', 'evasao') < P('e3', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.9501885128539742,
+          0.9713081922379466
+        ]
+      },
+      {
+        "descricao": "e3: P(situacao_final=evasao) ∈ [0.9, 1.0]",
+        "ok": true,
+        "valor": 0.9713081922379466
+      },
+      {
+        "descricao": "e0: P(situacao_final=evasao) ∈ [0.2, 0.4]",
+        "ok": true,
+        "valor": 0.31424658309556996
+      }
+    ]
+  },
+  "C3": {
+    "resultados": {
+      "base": {
+        "rotulo": "População geral",
+        "evidencias": {},
+        "intervencoes": {},
+        "resultados": {
+          "mensalidade_em_dia": {
+            "sim": 0.8877553766208,
+            "nao": 0.1122446233792
+          },
+          "bolsista": {
+            "sim": 0.2389784768,
+            "nao": 0.7610215232
+          },
+          "desempenho_2s": {
+            "baixo": 0.25883759730530176,
+            "medio": 0.35813788181223905,
+            "alto": 0.38302452088245925
+          },
+          "idade": {
+            "ate_22": 0.689,
+            "de_23_a_29": 0.151,
+            "a_partir_30": 0.16
+          },
+          "turno": {
+            "diurno": 0.8905,
+            "noturno": 0.10950000000000001
+          },
+          "area_curso": {
+            "saude": 0.2648,
+            "tecnologia": 0.04112,
+            "agrarias": 0.08056,
+            "gestao_social_educ": 0.43704,
+            "artes_comunicacao": 0.17648
+          }
+        }
+      },
+      "evadiu": {
+        "rotulo": "Evidência: evasão",
+        "evidencias": {
+          "situacao_final": "evasao"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "mensalidade_em_dia": {
+            "sim": 0.7044759076133964,
+            "nao": 0.29552409238660365
+          },
+          "bolsista": {
+            "sim": 0.10689966107335219,
+            "nao": 0.8931003389266479
+          },
+          "desempenho_2s": {
+            "baixo": 0.5876109038099248,
+            "medio": 0.2866999068014039,
+            "alto": 0.1256891893886714
+          },
+          "idade": {
+            "ate_22": 0.5207228655916221,
+            "de_23_a_29": 0.2327406493777893,
+            "a_partir_30": 0.24653648503058873
+          },
+          "turno": {
+            "diurno": 0.8458902585569791,
+            "noturno": 0.1541097414430209
+          },
+          "area_curso": {
+            "saude": 0.1977539308607814,
+            "tecnologia": 0.06949289184022782,
+            "agrarias": 0.10700830162813535,
+            "gestao_social_educ": 0.46257024974553224,
+            "artes_comunicacao": 0.16317462592532317
+          }
+        }
+      },
+      "formou": {
+        "rotulo": "Evidência: formado",
+        "evidencias": {
+          "situacao_final": "formado"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "mensalidade_em_dia": {
+            "sim": 0.9836142630953861,
+            "nao": 0.016385736904613975
+          },
+          "bolsista": {
+            "sim": 0.3401122707177974,
+            "nao": 0.6598877292822026
+          },
+          "desempenho_2s": {
+            "baixo": 0.06004158916058964,
+            "medio": 0.3320906124049126,
+            "alto": 0.6078677984344978
+          },
+          "idade": {
+            "ate_22": 0.7643181203348702,
+            "de_23_a_29": 0.11612925598728742,
+            "a_partir_30": 0.11955262367784239
+          },
+          "turno": {
+            "diurno": 0.9125464684005171,
+            "noturno": 0.08745353159948288
+          },
+          "area_curso": {
+            "saude": 0.3102951724310623,
+            "tecnologia": 0.011234038600740487,
+            "agrarias": 0.06581199636807855,
+            "gestao_social_educ": 0.4175887376856514,
+            "artes_comunicacao": 0.19507005491446733
+          }
+        }
+      }
+    },
+    "avaliacoes": [
+      {
+        "descricao": "P('base', 'mensalidade_em_dia', 'nao') < P('evadiu', 'mensalidade_em_dia', 'nao')",
+        "ok": true,
+        "valor": [
+          0.1122446233792,
+          0.29552409238660365
+        ]
+      },
+      {
+        "descricao": "P('evadiu', 'bolsista', 'sim') < P('base', 'bolsista', 'sim')",
+        "ok": true,
+        "valor": [
+          0.10689966107335219,
+          0.2389784768
+        ]
+      },
+      {
+        "descricao": "P('base', 'desempenho_2s', 'baixo') < P('evadiu', 'desempenho_2s', 'baixo')",
+        "ok": true,
+        "valor": [
+          0.25883759730530176,
+          0.5876109038099248
+        ]
+      },
+      {
+        "descricao": "P('evadiu', 'mensalidade_em_dia', 'nao') > P('formou', 'mensalidade_em_dia', 'nao')",
+        "ok": true,
+        "valor": [
+          0.29552409238660365,
+          0.016385736904613975
+        ]
+      },
+      {
+        "descricao": "evadiu: P(mensalidade_em_dia=nao) ∈ [0.25, 0.4]",
+        "ok": true,
+        "valor": 0.29552409238660365
+      },
+      {
+        "descricao": "evadiu: P(desempenho_2s=baixo) ∈ [0.5, 0.7]",
+        "ok": true,
+        "valor": 0.5876109038099248
+      }
+    ]
+  },
+  "C4": {
+    "resultados": {
+      "nada": {
+        "rotulo": "Sem intervenção (perfil observado)",
+        "evidencias": {
+          "idade": "a_partir_30",
+          "turno": "noturno",
+          "area_curso": "gestao_social_educ"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.5545079916023986,
+            "matriculado": 0.11322123868590044,
+            "formado": 0.33227076971170105
+          }
+        },
+        "utilidade_esperada": 0.38888138905465125
+      },
+      "bolsa": {
+        "rotulo": "do(bolsista = sim)",
+        "evidencias": {
+          "idade": "a_partir_30",
+          "turno": "noturno",
+          "area_curso": "gestao_social_educ"
+        },
+        "intervencoes": {
+          "bolsista": "sim"
+        },
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.3065603135349805,
+            "matriculado": 0.11345941719525482,
+            "formado": 0.5799802692697646
+          }
+        },
+        "utilidade_esperada": 0.636709977867392
+      },
+      "plano": {
+        "rotulo": "do(propinas em dia = sim)",
+        "evidencias": {
+          "idade": "a_partir_30",
+          "turno": "noturno",
+          "area_curso": "gestao_social_educ"
+        },
+        "intervencoes": {
+          "mensalidade_em_dia": "sim"
+        },
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.5057681294785201,
+            "matriculado": 0.12627546510145207,
+            "formado": 0.3679564054200278
+          }
+        },
+        "utilidade_esperada": 0.4310941379707538
+      },
+      "ambas": {
+        "rotulo": "do(bolsista = sim) e do(propinas em dia = sim)",
+        "evidencias": {
+          "idade": "a_partir_30",
+          "turno": "noturno",
+          "area_curso": "gestao_social_educ"
+        },
+        "intervencoes": {
+          "bolsista": "sim",
+          "mensalidade_em_dia": "sim"
+        },
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.28262176062166067,
+            "matriculado": 0.1168057860158814,
+            "formado": 0.600572453362458
+          }
+        },
+        "utilidade_esperada": 0.6589753463703987
+      },
+      "obs_bolsa": {
+        "rotulo": "Apenas observar bolsista = sim (condicionamento, sem intervir)",
+        "evidencias": {
+          "idade": "a_partir_30",
+          "turno": "noturno",
+          "area_curso": "gestao_social_educ",
+          "bolsista": "sim"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.30699295745140065,
+            "matriculado": 0.11339893792912771,
+            "formado": 0.5796081046194717
+          }
+        },
+        "utilidade_esperada": 0.6363075735840356
+      }
+    },
+    "avaliacoes": [
+      {
+        "descricao": "P('bolsa', 'situacao_final', 'evasao') < P('nada', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.3065603135349805,
+          0.5545079916023986
+        ]
+      },
+      {
+        "descricao": "P('plano', 'situacao_final', 'evasao') < P('nada', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.5057681294785201,
+          0.5545079916023986
+        ]
+      },
+      {
+        "descricao": "P('ambas', 'situacao_final', 'evasao') < P('bolsa', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.28262176062166067,
+          0.3065603135349805
+        ]
+      },
+      {
+        "descricao": "P('ambas', 'situacao_final', 'evasao') < P('plano', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.28262176062166067,
+          0.5057681294785201
+        ]
+      },
+      {
+        "descricao": "nada: P(situacao_final=evasao) ∈ [0.4, 0.65]",
+        "ok": true,
+        "valor": 0.5545079916023986
+      },
+      {
+        "descricao": "ambas: P(situacao_final=evasao) ∈ [0.15, 0.35]",
+        "ok": true,
+        "valor": 0.28262176062166067
+      }
+    ]
+  },
+  "C5": {
+    "resultados": {
+      "d1_baixo": {
+        "rotulo": "1º sem. baixo (sem outras evidências)",
+        "evidencias": {
+          "desempenho_1s": "baixo"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.5986396055199493,
+            "matriculado": 0.17762348555704868,
+            "formado": 0.22373690892300205
+          }
+        }
+      },
+      "d1_alto": {
+        "rotulo": "1º sem. alto (sem outras evidências)",
+        "evidencias": {
+          "desempenho_1s": "alto"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.18875422216076257,
+            "matriculado": 0.12366311802853194,
+            "formado": 0.6875826598107055
+          }
+        }
+      },
+      "blindado_baixo": {
+        "rotulo": "1º sem. baixo + todos os pais da situação final fixados",
+        "evidencias": {
+          "desempenho_1s": "baixo",
+          "desempenho_2s": "medio",
+          "mensalidade_em_dia": "sim",
+          "bolsista": "nao",
+          "idade": "ate_22",
+          "area_curso": "gestao_social_educ",
+          "genero": "feminino"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.0942,
+            "matriculado": 0.3635,
+            "formado": 0.5423
+          }
+        }
+      },
+      "blindado_alto": {
+        "rotulo": "1º sem. alto + todos os pais da situação final fixados",
+        "evidencias": {
+          "desempenho_1s": "alto",
+          "desempenho_2s": "medio",
+          "mensalidade_em_dia": "sim",
+          "bolsista": "nao",
+          "idade": "ate_22",
+          "area_curso": "gestao_social_educ",
+          "genero": "feminino"
+        },
+        "intervencoes": {},
+        "resultados": {
+          "situacao_final": {
+            "evasao": 0.0942,
+            "matriculado": 0.3635,
+            "formado": 0.5423
+          }
+        }
+      }
+    },
+    "avaliacoes": [
+      {
+        "descricao": "P('d1_alto', 'situacao_final', 'evasao') < P('d1_baixo', 'situacao_final', 'evasao')",
+        "ok": true,
+        "valor": [
+          0.18875422216076257,
+          0.5986396055199493
+        ]
+      },
+      {
+        "descricao": "P('blindado_baixo', 'situacao_final', 'evasao') = P('blindado_alto', 'situacao_final', 'evasao') (tol 1e-09)",
+        "ok": true,
+        "valor": [
+          0.0942,
+          0.0942
+        ]
+      },
+      {
+        "descricao": "P('blindado_baixo', 'situacao_final', 'formado') = P('blindado_alto', 'situacao_final', 'formado') (tol 1e-09)",
+        "ok": true,
+        "valor": [
+          0.5423,
+          0.5423
+        ]
+      },
+      {
+        "descricao": "d1_baixo: P(situacao_final=evasao) ∈ [0.55, 0.75]",
+        "ok": true,
+        "valor": 0.5986396055199493
+      }
+    ]
+  }
+}
